@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day 💗</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Pacifico&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe5f0 50%, #ffd6e8 100%);
+            color: #6b4159;
+            overflow-x: hidden;
+        }
+        
+        /* Floating Hearts Animation */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: float-up 8s infinite ease-in;
+        }
+        
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            color: #ff6b9d;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(255, 107, 157, 0.2);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            color: #c77dab;
+            font-weight: 500;
+        }
+        
+        .sparkle {
+            display: inline-block;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2) rotate(180deg);
+            }
+        }
+        
+        /* Section Styling */
+        section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .section-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: #ff6b9d;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        /* Love Letter */
+        .love-letter {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.15);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .love-letter:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(255, 107, 157, 0.25);
+        }
+        
+        .love-letter::before {
+            content: '💌';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 3rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        /* Reasons Cards */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .reason-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .reason-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.3) 0%, rgba(255, 105, 180, 0.3) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .reason-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(255, 107, 157, 0.2);
+        }
+        
+        .reason-card:hover::before {
+            opacity: 1;
+        }
+        
+        .reason-number {
+            font-family: 'Pacifico', cursive;
+            font-size: 2rem;
+            color: #ff6b9d;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .reason-text {
+            font-size: 1rem;
+            color: #6b4159;
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .reason-card.revealed .reason-text {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .reason-card.revealed .reason-number {
+            font-size: 1.2rem;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .click-hint {
+            text-align: center;
+            color: #c77dab;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+        
+        /* Photo Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .polaroid {
+            background: white;
+            padding: 1rem;
+            padding-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            transform: rotate(-2deg);
+        }
+        
+        .polaroid:nth-child(even) {
+            transform: rotate(2deg);
+        }
+        
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.3);
+            z-index: 10;
+        }
+        
+        .polaroid-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #ffc8dd 0%, #ffb3d9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .polaroid-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .polaroid-caption {
+            text-align: center;
+            margin-top: 1rem;
+            font-family: 'Pacifico', cursive;
+            color: #6b4159;
+            font-size: 0.9rem;
+        }
+        
+        /* Final Section */
+        .final-section {
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+        
+        .question {
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            color: #ff6b9d;
+            margin-bottom: 3rem;
+            animation: gentle-sway 3s ease-in-out infinite;
+        }
+        
+        @keyframes gentle-sway {
+            0%, 100% {
+                transform: rotate(-1deg);
+            }
+            50% {
+                transform: rotate(1deg);
+            }
+        }
+        
+        .answer-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1.5rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-yes {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 100%);
+            color: white;
+        }
+        
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+        }
+        
+        .btn-no {
+            background: #f0f0f0;
+            color: #999;
+            position: relative;
+        }
+        
+        .btn-no:hover {
+            background: #e0e0e0;
+        }
+        
+        .celebration {
+            display: none;
+            margin-top: 2rem;
+        }
+        
+        .celebration.active {
+            display: block;
+            animation: celebration-appear 0.5s ease;
+        }
+        
+        @keyframes celebration-appear {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .celebration-text {
+            font-size: 2rem;
+            color: #ff6b9d;
+            margin-bottom: 1rem;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            z-index: 9999;
+        }
+        
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .love-letter {
+                padding: 2rem;
+            }
+            
+            .question {
+                font-size: 2rem;
+            }
+            
+            .answer-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .polaroid-image {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Happy Valentine's Day 💗</h1>
+        <p>To the most amazing person in the world <span class="sparkle">✨</span></p>
+    </div>
+    
+    <!-- Love Letter Section -->
+    <section>
+        <h2 class="section-title">A Letter for You</h2>
+        <div class="love-letter">
+            <p>My Dearest Fods,</p>
+            <br>
+            <p>Every day with you feels like a blessing wrapped in sunshine and sprinkled with magic. You make the ordinary extraordinary, and you turn simple moments into treasured memories that I'll cherish forever.</p>
+            <br>
+            <p>Your smile lights up my world in ways I never thought possible. Your laugh is my favorite sound, and your happiness is my greatest wish. You've shown me what it means to love and be loved, and I'm so grateful for every second we share together.</p>
+            <br>
+            <p>Thank you for being you, beautiful, kind, funny, and absolutely perfect in every way. You're my best friend, my partner in crime, and the love of my life.</p>
+            <br>
+            <p>Happy Valentine's Day, sweetheart. Here's to us and all the adventures yet to come! 💕</p>
+            <br>
+            <p style="text-align: right; font-style: italic;">Forever yours,<br>Fooks</p>
+        </div>
+    </section>
+    
+    <!-- Reasons I Love You Section -->
+    <section>
+        <h2 class="section-title">Reasons I Love You 💝</h2>
+        <p class="click-hint">Click each card to reveal a reason!</p>
+        <div class="reasons-grid">
+            <div class="reason-card" onclick="revealReason(this)">
+                <div class="reason-number">💕</div>
+                <div class="reason-text">Your smile brightens even my darkest days and fills my heart with pure joy.</div>
+            </div>
+            <div class="reason-card" onclick="revealReason(this)">
+                <div class="reason-number">🌸</div>
+                <div class="reason-text">You have the kindest heart and always know how to make others feel special.</div>
+            </div>
+            <div class="reason-card" onclick="revealReason(this)">
+                <div class="reason-number">✨</div>
+                <div class="reason-text">Your laugh is contagious and brings happiness wherever you go.</div>
+            </div>
+            <div class="reason-card" onclick="revealReason(this)">
+                <div class="reason-number">🎀</div>
+                <div class="reason-text">You understand me like no one else ever has or ever will.</div>
+            </div>
+            <div class="reason-card" onclick="revealReason(this)">
+                <div class="reason-number">🌹</div>
+                <div class="reason-text">You make every ordinary moment feel like an adventure.</div>
+            </div>
+            <div class="reason-card" onclick="revealReason(this)">
+                <div class="reason-number">💫</div>
+                <div class="reason-text">You inspire me to be a better person every single day.</div>
+            </div>
+        </div>
+    </section>
+     
+    <!-- Photo Gallery Section -->
+    <section>
+        <h2 class="section-title">Our Memories 📸</h2>
+        <div class="gallery">
+            <div class="polaroid">
+                <div class="polaroid-image">
+                    <img src="images/ffb1.jpg" alt="Our first date" onerror="this.style.display='none'; this.parentElement.innerHTML='🌅'; this.parentElement.style.fontSize='3rem';">
+                </div>
+                <div class="polaroid-caption">Our little forever moment.</div>
+            </div>
+            <div class="polaroid">
+                <div class="polaroid-image">
+                    <img src="images/ffb2.jpg" alt="Adventures together" onerror="this.style.display='none'; this.parentElement.innerHTML='🎡'; this.parentElement.style.fontSize='3rem';">
+                </div>
+                <div class="polaroid-caption">Proof that love feels like home.</div>
+            </div>
+            <div class="polaroid">
+                <div class="polaroid-image">
+                    <img src="images/ffb3.jpg" alt="Beach day fun" onerror="this.style.display='none'; this.parentElement.innerHTML='🌺'; this.parentElement.style.fontSize='3rem';">
+                </div>
+                <div class="polaroid-caption">You + me, right here.</div>
+            </div>
+            <div class="polaroid">
+                <div class="polaroid-image">
+                    <img src="images/ffb4.HEIC" alt="Birthday surprise" onerror="this.style.display='none'; this.parentElement.innerHTML='🎂'; this.parentElement.style.fontSize='3rem';">
+                </div>
+                <div class="polaroid-caption">I’d relive this a thousand times.</div>
+            </div>
+            <div class="polaroid">
+                <div class="polaroid-image">
+                    <img src="images/ffb5.HEIC" alt="Just us being us" onerror="this.style.display='none'; this.parentElement.innerHTML='🌟'; this.parentElement.style.fontSize='3rem';">
+                </div>
+                <div class="polaroid-caption">One moment. All my heart.</div>
+            </div>
+            <div class="polaroid">
+                <div class="polaroid-image">
+                    <img src="images/ffb6.HEIC" alt="Forever my favorite" onerror="this.style.display='none'; this.parentElement.innerHTML='💑'; this.parentElement.style.fontSize='3rem';">
+                </div>
+                <div class="polaroid-caption">My heart remembers this.</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Final Question Section -->
+    <section class="final-section">
+        <h2 class="question">Will you be my Valentine? 💗</h2>
+        <div class="answer-buttons">
+            <button class="btn btn-yes" onclick="sayYes()">Yes! 💕</button>
+            <button class="btn btn-no" id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+        <div class="celebration" id="celebration">
+            <div class="celebration-text">🎉 Yay! I'm the luckiest person alive! 🎉</div>
+            <div style="font-size: 3rem;">💝💕💖💗💓💞</div>
+        </div>
+    </section>
+
+    <script>
+        // Floating Hearts
+        function createHeart() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['💕', '💖', '💗', '💝', '💓', '💞'][Math.floor(Math.random() * 6)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+        
+        setInterval(createHeart, 300);
+        
+        // Reveal Reason
+        function revealReason(card) {
+            card.classList.add('revealed');
+        }
+        
+        // Move "No" Button
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const maxX = window.innerWidth - noBtn.offsetWidth - 40;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 40;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+        
+        // Say Yes
+        function sayYes() {
+            const celebration = document.getElementById('celebration');
+            celebration.classList.add('active');
+            
+            // Create confetti
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    createConfetti();
+                }, i * 30);
+            }
+            
+            // Hide buttons
+            document.querySelector('.answer-buttons').style.display = 'none';
+        }
+        
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.backgroundColor = ['#ff6b9d', '#ffb3d9', '#ffc8dd', '#ff8fab', '#ff69b4'][Math.floor(Math.random() * 5)];
+            confetti.style.animation = `confetti-fall ${Math.random() * 3 + 2}s linear forwards`;
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => {
+                confetti.remove();
+            }, 5000);
+        }
+        
+        // Preload images for better user experience
+        window.addEventListener('load', function() {
+            const imageUrls = [
+                'images/ffb1.jpg',
+                'images/ffb2.jpg',
+                'images/ffb3.jpg',
+                'images/ffb4.heic',
+                'images/ffb5.heic',
+                'images/ffb6.heic'
+            ];
+            
+            imageUrls.forEach(url => {
+                const img = new Image();
+                img.src = url;
+            });
+        });
+    </script>
+</body>
+</html>
